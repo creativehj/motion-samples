@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="움직임 견본집">
 <title>움직임 견본집</title>
-<meta name="claude:search" content="웹과 모바일 애니메이션 효과 83개와 움직이는 선 그림 33개를 작은 견본 카드 116장으로 모은 한국어 페이지입니다. 카드마다 한국어와 영어 이름, 움직이는 방식, 쓰는 곳, UI·애니메이션 태그와 모바일·웹 태그, 영어 레퍼런스 주소가 있고 이름으로 찾거나 다시 재생할 수 있습니다. UI 애니메이션 용어집, 모션 샘플, motion glossary, animation swatch book.">
+<meta name="claude:search" content="웹과 모바일 애니메이션 효과 83개와 움직이는 선 그림 33개, 직접 해 보는 터치 제스처 12개(탭, 더블 탭, 길게 터치, 패닝, 스크롤, 드래그, 길게 터치하고 드래그, 스와이프, 뒤로 동작, 플링, 핀치, 회전)를 작은 견본 카드 128장으로 모은 한국어 페이지입니다. 카드마다 한국어와 영어 이름, 움직이는 방식, 쓰는 곳, UI·애니메이션 태그와 모바일·웹 태그, 영어 레퍼런스 주소가 있고 이름으로 찾거나 다시 재생할 수 있습니다. UI 애니메이션 용어집, 모션 샘플, motion glossary, animation swatch book.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>:root{color-scheme:light dark;
@@ -104,18 +104,40 @@ main{padding-bottom:56px}
 .scr{position:absolute;inset:0;overflow:hidden}
 .fg{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:color-mix(in srgb,var(--chip) 60%,transparent);border:2px solid var(--ink);box-shadow:0 0 0 2px var(--chip);z-index:30}
 .cu{position:absolute;z-index:30;width:20px;height:20px;color:var(--ink)}
+/* 제스처 */
+.pad{position:absolute;z-index:3;-webkit-touch-callout:none;cursor:pointer}
+.fn{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:32;opacity:0;transition:opacity .18s;border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--pn),0 0 0 2px var(--pn)}
+.fn::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ink);transform:scale(.2);opacity:0;transition:transform .1s,opacity .1s}
+.fn.dn{border-color:transparent;box-shadow:0 0 0 1.5px var(--pn);background:color-mix(in srgb,var(--ink) 32%,transparent)}.fn.dn::after{transform:none;opacity:1}
+.trd{position:absolute;z-index:31;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--pn)}
+.rg0{position:absolute;z-index:30;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--ink)}
+.cap{font-size:13.5px;font-weight:500;padding-inline:8px}
+.tx .sp{margin-top:12px;padding:10px 12px 2px;border-radius:4px;background:var(--bg);font-size:14px}
+.tx .sp span{color:var(--sub);font-size:13px}.tx .sp p{margin:2px 0 0;font-size:15px;font-weight:500}
+.tx .sp button{min-height:44px;border:0;background:none;padding:0;font-size:14px;font-weight:600;color:var(--ac)}
+article{transition:box-shadow .3s}article.hit{box-shadow:0 0 0 3px var(--ink)}h3:focus{outline:none}
+.cmp{margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+.cmph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.cmph p{margin:6px 0 0;max-width:68ch}
+.play.all{position:static;flex:none}.play.all span{background:var(--chip)}.on .play.all span{background:var(--ink);color:var(--chip)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.four figure{margin:0}.mini{position:relative;aspect-ratio:216/142;background:var(--st);color:var(--ink);border-radius:4px;overflow:hidden}.mini .cap{display:none}
+.four figcaption{margin-top:4px}.four a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:3px}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin-top:6px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-weight:400}.cmp tbody th{font-weight:600;white-space:nowrap}.cmp thead th{color:var(--sub);font-size:14px;padding-block:4px}
+.nt{margin:12px 0 0;font-size:14px;color:var(--sub);max-width:78ch}.nt a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:600px){#kf button{padding-inline:9px}.four{grid-template-columns:1fr 1fr;gap:10px 12px}.cmp table{font-size:14px}.cmp th,.cmp td{padding-right:8px}}
 </style>
 </head>
 <body>
-<header class="w top"><div><h1>움직임 견본집</h1><p>웹과 모바일에서 쓰는 효과 83개와 선 그림 33개, 모두 116개를 실제로 움직여 볼 수 있습니다. 견본을 누르거나 마우스를 올리면 다시 움직입니다. 글자 효과 15장과 좋아요 버튼은 본문색을 쓴 일반과 강조색을 쓴 강조를 함께 보여 드립니다.</p></div></header>
+<header class="w top"><div><h1>움직임 견본집</h1><p>웹과 모바일에서 쓰는 효과 83개와 선 그림 33개, 제스처 12개, 모두 128개를 실제로 움직여 볼 수 있습니다. 견본을 누르거나 마우스를 올리면 다시 움직입니다. 글자 효과 15장과 좋아요 버튼은 본문색을 쓴 일반과 강조색을 쓴 강조를 함께 보여 드립니다.</p></div></header>
 <div class="bar"><div class="w">
 <div class="row"><label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg><input id="q" type="search" placeholder="이름, 쓰는 곳, 번호로 찾기" aria-label="효과 찾기" autocomplete="off"></label>
 <div class="pf" id="pf" role="group" aria-label="쓰는 기기로 거르기"><span>기기</span><button data-f="" aria-pressed="true">전체</button><button data-f="m" aria-pressed="false">모바일</button><button data-f="w" aria-pressed="false">웹</button></div>
-<div class="pf" id="kf" role="group" aria-label="이름의 종류로 거르기"><span>종류</span><button data-f="" aria-pressed="true">전체</button><button data-f="u" aria-pressed="false">UI</button><button data-f="a" aria-pressed="false">애니메이션</button></div>
+<div class="pf" id="kf" role="group" aria-label="이름의 종류로 거르기"><span>종류</span><button data-f="" aria-pressed="true">전체</button><button data-f="u" aria-pressed="false">UI</button><button data-f="a" aria-pressed="false">애니메이션</button><button data-f="gs" aria-pressed="false">제스처</button></div>
 <button class="auto" id="auto" role="switch" aria-checked="true"><i></i><span>자동<em style="font-style:normal"> 재생</em></span></button></div>
 <nav class="tabs" id="tabs" aria-label="쓰임새별로 가기"></nav></div></div>
 <main class="w"><p id="cnt" role="status" style="margin:14px 0 0;color:var(--sub)"></p><div id="list"></div><p class="none" id="none" hidden>찾는 효과가 없습니다. ‘버튼’, ‘첫 화면’, ‘로딩’처럼 짧은 말로 찾아보세요.</p></main>
-<div id="old" hidden><div class="ver"><button id="back">v7로 돌아가기</button><span id="oldn"></span></div></div>
+<div id="old" hidden><div class="ver"><button id="back">v11로 돌아가기</button><span id="oldn"></span></div></div>
 <script>/*! hairline 0.5.1 https://github.com/lucasmarkes/hairline
 MIT License
 
@@ -146,7 +168,7 @@ const EASE={out:'cubic-bezier(.22,1,.36,1)',io:'cubic-bezier(.65,0,.35,1)',back:
 const never=new Promise(()=>{});
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
-const eOut=t=>1-(1-t)**3, eIO=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
+const eOut=t=>1-(1-t)**3, eQ=t=>1-(1-t)**4, eS=t=>t<.15?t*t/.255:t>.85?1-(1-t)**2/.255:(t-.075)/.85, eIO=t=>t<.5?4*t**3:1-((-2*t+2)**3)/2;
 class Kit{
   constructor(s,def){this.s=s;this.def=def;this.dead=false;this.an=[]}
   $(q){return this.s.querySelector(q)}
@@ -186,7 +208,7 @@ const ln=(x,y,w,h=8,c='g1',st='')=>b(x,y,w,h,c,st);
 const IC={
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',find:'<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',
  down:'<path d="M6 9l6 6 6-6"/>',play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',pause:'<path d="M8.5 6v12M15.5 6v12" stroke-width="4"/>',plane:'<path d="M3.5 11.5L20.5 4l-6 16.5-3-7z" fill="currentColor"/>',
- heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>',edit:'<path d="M5 19l1-4L15.500 5.500l3 3L9 18z"/>',cam:'<path d="M4 8h4l1.500-2h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3"/>',link:'<path d="M10 14l4-4M8 11l-2 2a3.500 3.500 0 0 0 5 5l2-2M16 13l2-2a3.500 3.500 0 0 0-5-5l-2 2"/>',chat:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>'};
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>',edit:'<path d="M5 19l1-4L15.500 5.500l3 3L9 18z"/>',cam:'<path d="M4 8h4l1.500-2h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3"/>',link:'<path d="M10 14l4-4M8 11l-2 2a3.500 3.500 0 0 0 5 5l2-2M16 13l2-2a3.500 3.500 0 0 0-5-5l-2 2"/>',bin:'<path d="M5 7.500h14M10 4.500h4M7 7.500l1 12h8l1-12M10.500 11v5M13.500 11v5"/>',chat:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>'};
 const ic=(n,z=20,st='')=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;${st}">${IC[n]}</svg>`;
 // 사진 대신 쓰는 단순한 그림 (언덕과 해)
 const pic=(v=0,c='var(--g2)',s='var(--g1)')=>`<svg width="100%" height="100%" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice" style="display:block"><path fill="${s}" d="M0 0h100v70H0z"/><circle cx="${[70,30,52,80][v%4]}" cy="${[22,26,20,30][v%4]}" r="${[9,12,8,11][v%4]}" fill="var(--pn)"/><path fill="${c}" d="${['M0 70V48l28-20 24 24 16-12 32 24v6z','M0 70V56q25-22 50-6t50-14v34z','M0 70V40l20 14 30-26 26 30 24-14v26z','M0 70V52q20-18 40 0t36-6 24 4v20z'][v%4]}"/></svg>`;
@@ -636,6 +658,119 @@ D(['h31'],'line','줄 맞추기','Format','삐뚤어진 줄 열 개가 마우스
 D(['h32'],'line','함께 떠오르는 묶음','Rebuild','마우스가 닿은 조각이 떠오르고, 그 조각을 쓰는 다른 조각들이 뒤따라 떠오릅니다.','하나를 바꾸면 어디까지 영향이 가는지 보여 줄 때',{hl:'rebuild',say:'리빌드',tour:[[47,236],[276,172],[181,106],null]});
 D(['h33'],'line','쌓인 판 열기','Stack','판 다섯 장이 쌓여 있습니다. 마우스 높이에 맞는 판을 고르면 위의 판들이 들려 틈이 열립니다.','처리 순서나 단계 설명',{hl:'stack',say:'스택',tour:[[200,250],[200,216],[200,199],null]});
 
+/* ───────── 제스처 12종 ─────────
+   이름과 뜻은 2026-12-27에 애플 디자인 지침 한국어판, 구글 머티리얼 3, 안드로이드 개발 문서를 읽고 맞췄습니다.
+   run 자동 재생, me 사람이 한 손가락(마우스)으로 할 때, me2 두 손가락으로 할 때
+   spec 기획서에 붙일 문장, go 이어지는 반응 카드 번호, ta 손을 대는 자리에서 브라우저에 남겨 둘 동작 */
+const GD={hig:'https://developer.apple.com/kr/design/human-interface-guidelines/gestures',ko:'https://support.apple.com/ko-kr/guide/iphone/iph75e97af9b/ios',m3:'https://m3.material.io/foundations/interaction/gestures',pan:'https://developer.apple.com/documentation/uikit/handling-pan-gestures',sw:'https://developer.apple.com/documentation/uikit/handling-swipe-gestures',pin:'https://developer.apple.com/documentation/uikit/handling-pinch-gestures',and:'https://developer.android.com/training/gestures/scroll?hl=ko',back:'https://developer.android.com/develop/ui/views/touch-and-input/gestures/gesturenav?hl=ko',ug:'https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures?hl=ko',mt:'https://developer.android.com/develop/ui/compose/touch-input/pointer-input/multi-touch?hl=ko'};
+Object.assign(GD,{ax:'https://developer.apple.com/design/human-interface-guidelines/accessibility',pg:'https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html',dm:'https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html'});
+const AX=['애플 디자인 지침',GD.ax,'‘Offer alternatives to gestures’ (영어)'],W3=(k,w)=>['웹 접근성 표준 해설 (W3C)',GD[k],`${w} (영어)`];
+const KO=w=>['애플 iPhone 사용 설명서',GD.ko,`‘${w}’ (한국어)`],HIG=w=>['애플 디자인 지침',GD.hig,`‘${w}’ (한국어)`],M3=w=>['구글 머티리얼 3',GD.m3,`‘${w}’ (영어)`],AN=(k,w)=>['안드로이드 개발 문서',GD[k],`‘${w}’ (한국어)`],UK=(k,w)=>['애플 개발 문서',GD[k],`${w} (영어)`];
+// 손가락: 떠 있을 때는 빈 고리, 화면에 닿으면 속이 찹니다
+const fin=(k,i=0)=>(k.F??=[])[i]??=k.add('<div class="fn"></div>');
+const fat=(k,x,y,i=0)=>{fin(k,i).style.transform=`translate(${x}px,${y}px)`;k.F[i].xy=[x,y]};
+const fdn=(k,on,i=0)=>fin(k,i).classList.toggle('dn',on);
+const fsee=(k,on,i=0)=>{fin(k,i).style.opacity=on?1:0};
+const come=async(k,ps)=>{ps.forEach((p,i)=>fsee(k,1,i));await k.raf(380,t=>ps.forEach((p,i)=>fat(k,p[0]+10*(1-t),p[1]+22*(1-t),i)),eOut);ps.forEach((p,i)=>fdn(k,1,i))};
+const away=(k,n=1,dx=8,dy=18)=>{const at=[];for(let i=0;i<n;i++){fdn(k,0,i);fsee(k,0,i);at.push(k.F[i].xy)}return k.raf(260,t=>at.forEach((p,i)=>fat(k,p[0]+dx*t,p[1]+dy*t,i)),eOut)};
+const ring=(k,x,y)=>{const r=k.add(`<div class="rg0" style="left:${x}px;top:${y}px"></div>`);k.a(r,[{transform:'scale(.6)',opacity:1},{transform:'scale(1.7)',opacity:0}],480).then(()=>r.remove())};
+const cap=(k,t)=>{const c=k.$('.cap');if(c)c.textContent=t};
+// 지나간 자리: 45ms마다 점 하나. 점 사이가 넓을수록 빠르게 움직인 것입니다
+const TICK=45;
+const dot=(k,x,y)=>{k.add(`<div class="trd" style="left:${x}px;top:${y}px"></div>`);const all=k.$$('.trd');if(all.length>60)all[0].remove()};
+const wipe=k=>k.$$('.trd').forEach(x=>x.remove());
+const trace=(k,ms,at,e=t=>t)=>{let n=0;return k.raf(ms,u=>{const p=at(e(u));fat(k,p[0],p[1]);while(n*TICK<=u*ms){const q=at(e(Math.min(1,n*TICK/ms)));dot(k,q[0],q[1]);n++}})};
+const FR=(inner,st='')=>b(44,10,200,126,'hid',`background:var(--pn);border-radius:10px;${st}`,inner);
+const CAP='<div class="ab cap mid" style="top:146px"></div>';
+const MAP='<div class="mp" style="position:absolute;left:0;top:0;width:380px;height:270px"><svg width="380" height="270" viewBox="0 0 380 270" style="display:block"><path fill="var(--g1)" d="M0 0h380v270H0z"/><path fill="var(--g2)" d="M30 24h70v52H30zM236 26h104v44H236zM24 156h84v80H24zM262 170h88v70h-88z" opacity=".55"/><path d="M0 104h380M150 0v270M0 212h150M150 164h230M220 0v164M290 104v166" stroke="var(--pn)" stroke-width="12" fill="none"/><path d="M-10 60Q120 150 210 128T390 40" stroke="var(--pn)" stroke-width="16" fill="none"/><path d="M190 140c-9-11-13-16-13-23a13 13 0 0 1 26 0c0 7-4 12-13 23z" fill="var(--ink)" stroke="var(--pn)" stroke-width="2.5"/><circle cx="190" cy="117" r="4.500" fill="var(--pn)"/><path d="M60 40h12v12H60zM300 38h12v12h-12zM54 190h12v12H54z" fill="var(--pn)"/></svg></div>';
+const HINT='직접 해 보세요';
+// 길게 누르는 동안 손가락 둘레에 고리가 찹니다
+const hold=k=>{k.hv?.remove();const [x,y]=k.F[0].xy,h=k.hv=k.add(`<svg class="ab" style="left:${x-32}px;top:${y-32}px;z-index:31" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 32 32)"/></svg>`);return k.a(h.firstChild,[{strokeDashoffset:100},{strokeDashoffset:0}],500,{e:'lin'}).then(()=>k.hv===h&&k.w(0))};
+const Q=(n,ko,en,how,use,o)=>D([n],'gest',ko,en,how,use,{gs:1,pad:[0,0,288,180],ta:'manipulation',rest(k){this.set?.(k,...(this.z||[]));cap(k,HINT)},...o,html:o.html+CAP});
+
+Q('g1','탭','Tap','화면을 짧게 한 번 두드립니다. PC에서 클릭하는 것과 같은 자리에 씁니다.','버튼 누르기, 목록에서 고르기, 화면 열기',{aka:'탭하기',spec:'저장 버튼을 탭 → 저장하고 ‘저장했습니다’ 토스트 표시',go:['n10',1],refs:[HIG('탭'),M3('Tap')],
+ html:b(74,44,140,56,'bt c b6','border-radius:12px;font-size:17px;padding-right:44px','저장'),z:[0],
+ set(k,on){const t=k.$('.bt');k.on=on;t.textContent=on?'저장됨':'저장';t.style.background=on?'var(--ink)':'var(--pn)';t.style.color=on?'var(--st)':'var(--ink)'},
+ async run(k){await k.w(300);await come(k,[[188,76]]);k.a('.bt',[{transform:'none'},{transform:'scale(.95)'}],80);await k.w(110);ring(k,188,76);this.set(k,1);k.a('.bt',[{transform:'scale(.95)'},{transform:'none'}],200);cap(k,'짧게 대었다가 바로 뗍니다');await away(k);await k.w(1500)},
+ me(k,e,g){if(e==='down')k.$('.bt').style.scale=.95;else if(e!=='move')k.$('.bt').style.scale='';if(e==='up'){if(g.far>12)cap(k,'움직이면 탭이 아닙니다');else if(g.ms>500)cap(k,'오래 누르면 탭이 아니라 길게 터치입니다');else{ring(k,g.x,g.y);this.set(k,!k.on);cap(k,'탭했습니다')}}}});
+
+Q('g2','더블 탭','Double tap','빠르게 이어서 두 번 두드립니다.','사진과 지도 확대, 확대한 화면 되돌리기',{old:'더블탭',aka:'두 번 탭하기 (안드로이드)',alt:'확대, 축소 버튼. 공식 자료의 예가 아니라 제안입니다.',spec:'사진을 더블 탭 → 두 배로 확대, 다시 더블 탭 → 원래 크기로 되돌림',go:[12],refs:[HIG('더블 탭'),M3('Double tap')],
+ html:FR(`<div class="zm" style="position:absolute;inset:0">${pic(0)}</div>`),
+ zoom(k,on){k.on=on;const f=[{transform:'none'},{transform:'scale(2)'}];return k.a('.zm',on?f:f.reverse(),360)},
+ async run(k){await k.w(300);for(const on of[1,0]){await come(k,[[168,84]]);await k.w(80);ring(k,168,84);fdn(k,0);await k.w(110);fdn(k,1);await k.w(80);ring(k,168,84);this.zoom(k,on);cap(k,on?'빠르게 두 번 두드리면 커지고':'다시 두 번 두드리면 돌아옵니다');await away(k);await k.w(1000)}},
+ me(k,e,g){if(e!=='up')return;if(g.far>12||g.ms>500){k.last=0;return cap(k,'제자리에서 짧게 두 번 두드려 보세요')}ring(k,g.x,g.y);if(g.t-(k.last||0)<340){k.last=0;this.zoom(k,!k.on);cap(k,'더블 탭했습니다')}else{k.last=g.t;cap(k,'한 번은 탭입니다. 빠르게 두 번 두드려 보세요')}}});
+
+Q('g3','길게 터치','Touch and hold','손가락을 댄 채 움직이지 않고 기다립니다.','자주 쓰는 메뉴 바로 띄우기, 여러 개 고르기 시작',{old:'프레스 롱프레스',aka:'길게 누르기, Long press (구글)',warn2:'애플 지침은 빠른 메뉴를 여는 데 쓴다고 하고, 구글 지침은 목록에서 항목을 고르는 예를 듭니다.',alt:'‘더 보기’ 버튼을 탭해 같은 메뉴 열기. 공식 자료의 예가 아니라 제안입니다.',spec:'메시지를 길게 터치 → 복사, 답장, 삭제 메뉴 표시',go:['n4'],refs:[HIG('길게 터치'),AN('ug','길게 누르기'),M3('Long press')],
+ html:b(50,10,150,42,'bb pn','border-radius:12px',ln(14,11,112,7,'g2')+ln(14,24,78,7))+b(50,58,112,81,'mn pn','border-radius:10px;padding:3px 0;transform-origin:20px 0;opacity:0',['복사','답장','삭제'].map(t=>`<div style="height:25px;padding:3px 14px">${t}</div>`).join('')),
+ pr:hold,
+ open(k,on){k.on=on;k.a('.bb',[{transform:'none'},{transform:'scale(1.04)'},{transform:'none'}],260);return k.a('.mn',on?[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],on?280:140,{e:on?'back':'out'})},
+ async run(k){await k.w(300);await come(k,[[176,34]]);cap(k,'댄 채로 기다리면');await this.pr(k);this.open(k,1);cap(k,'메뉴가 뜹니다');await k.w(500);k.hv.remove();await away(k);await k.w(1300)},
+ me(k,e,g){if(e==='down'){if(k.on)this.open(k,0);const n=k.go={};this.pr(k);k.w(500).then(()=>{if(k.go!==n||g.far>12)return;k.go=null;this.open(k,1);cap(k,'길게 터치했습니다')})}
+  else if(e==='move'){if(g.far>12&&k.go){k.go=null;k.hv?.remove();cap(k,'움직이면 길게 터치가 풀립니다')}}else{k.hv?.remove();if(k.go){k.go=null;if(e==='up')cap(k,'조금 더 오래 누르면 메뉴가 뜹니다')}}}});
+
+Q('g4','패닝','Pan','손가락을 대고 어느 쪽으로든 움직여, 보이는 화면 전체를 옮깁니다.','지도, 확대한 사진, 넓은 작업판 둘러보기',{aka:'화면 이동 (안드로이드), Scroll and pan (구글 머티리얼 3)',warn2:'자료마다 다릅니다. 애플 개발 문서는 손가락을 계속 따라가는 움직임을 모두 팬이라고 하고 물건을 끄는 것도 여기에 넣습니다. 안드로이드 개발 문서는 가로와 세로로 함께 스크롤하는 것을 패닝이라고 합니다.',alt:'상하좌우 화살표 버튼',spec:'지도를 패닝 → 손가락을 따라 상하좌우로 이동',refs:[AN('and','패닝'),M3('Scroll and pan'),UK('pan','팬 제스처'),W3('dm','지도의 화살표 버튼')],
+ pad:[44,10,200,126],ta:'none',html:FR(MAP),z:[-90,-72],
+ set(k,x,y){k.p=[clamp(x,-180,0),clamp(y,-144,0)];k.$('.mp').style.transform=`translate(${k.p[0]}px,${k.p[1]}px)`},
+ async run(k){await k.w(300);const at=t=>[206-116*t,72-34*Math.sin(t*Math.PI*2)],[x,y]=k.p,o=at(0);await come(k,[o]);cap(k,'손가락을 따라 지도 전체가 움직입니다');await trace(k,1700,t=>{const p=at(t);this.set(k,x+p[0]-o[0],y+p[1]-o[1]);return p},eS);await k.w(120);await away(k);await k.w(1100)},
+ me(k,e,g){if(e==='down')k.o=k.p;else if(e==='move')this.set(k,k.o[0]+g.dx,k.o[1]+g.dy);else if(e==='up')cap(k,g.far<8?'댄 채로 움직여 보세요':'화면 전체를 옮겼습니다. 패닝입니다')}});
+
+Q('g11','스크롤','Scroll','손가락을 떼지 않고 위아래로 움직여, 화면 밖으로 이어지는 내용을 봅니다.','긴 글, 목록, 피드 보기',{aka:'스크롤하기',warn2:'스크롤은 화면이 흘러가는 결과를 가리키기도 합니다. 그래서 스와이프나 플링으로도 스크롤됩니다. 애플 설명서도 빠르게 스크롤할 때는 쓸어넘기라고 안내합니다.',alt:'화면 전체를 넘기는 기본 스크롤에는 따로 없어도 됩니다. 긴 글이라면 목차나 ‘맨 위로’ 버튼을 둡니다. 공식 자료의 예가 아니라 제안입니다.',spec:'화면을 아래로 스크롤 → 다음 글 이어서 표시',go:[7,65],refs:[KO('스크롤하기'),AN('and','스크롤'),M3('Scroll and pan')],
+ pad:[44,10,200,126],ta:'none',html:FR(`<div class="lst" style="position:absolute;left:0;top:0;width:200px;height:430px">${Array.from({length:10},(_,i)=>`<div style="position:relative;height:43px;border-bottom:1.5px solid var(--g1)"><span class="ab b6" style="left:12px;top:11px;font-size:15px">${i+1}</span>${ln(42,11,[104,84,120,96][i%4],7,'g2')}${ln(42,25,[118,132,98,124][i%4],7)}</div>`).join('')}</div>`+b(191,4,4,36,'brr','background:var(--ink);border-radius:2px')),z:[0],
+ set(k,y){k.p=clamp(y,-304,0);k.$('.lst').style.transform=`translateY(${k.p}px)`;k.$('.brr').style.transform=`translateY(${-k.p/304*82}px)`},
+ async run(k){await k.w(300);for(const i of[0,1]){await come(k,[[150,114]]);wipe(k);if(!i)cap(k,'손가락을 따라 내용이 이어집니다');const y=k.p;await trace(k,900,t=>{this.set(k,y-84*t);return[150,114-84*t]},eS);await k.w(100);await away(k,1,10,10);await k.w(260)}await k.w(900)},
+ me(k,e,g){if(e==='down')k.o=k.p;else if(e==='move')this.set(k,k.o+g.dy);else if(e==='up')cap(k,g.far<8?'댄 채로 위아래로 움직여 보세요':g.ms<180?'짧고 빠르게 튕기면 플링에 가깝습니다':'손가락을 따라 내용이 이어졌습니다. 스크롤입니다')}});
+
+Q('g5','드래그','Drag','화면 속 물건 하나를 잡아, 놓을 자리까지 끌어 옮깁니다.','순서 바꾸기, 폴더에 넣기, 조절 막대 움직이기',{alt:'항목을 고르면 나오는 위아래 버튼. 조절 막대는 원하는 자리를 탭해 맞추기',spec:'할 일을 드래그해 원하는 자리에 놓기 → 순서 변경',go:['n12',55],refs:[HIG('드래그'),M3('Drag'),W3('dm','목록의 위아래 버튼')],
+ pad:[44,10,200,126],ta:'none',html:FR(b(122,31,64,64,'sl','border:2px dashed var(--g2);border-radius:12px'))+b(58,41,64,64,'bx hid','border-radius:12px;z-index:3',pic(0)),z:[0,0],
+ set(k,x,y,up){k.p=[clamp(x,-14,122),clamp(y,-31,31)];const s=k.$('.bx').style;s.transform=`translate(${k.p[0]}px,${k.p[1]}px) scale(${up?1.08:1})`;s.boxShadow=up?'0 6px 0 var(--shade)':'none'},
+ async drop(k){const [x,y]=k.p,ok=x>60,to=ok?108:0;await k.raf(200,t=>this.set(k,lerp(x,to,t),lerp(y,0,t)),eOut);return ok},
+ async run(k){await k.w(300);await come(k,[[102,86]]);this.set(k,0,0,1);cap(k,'잡은 사진만 따라오고');await k.w(200);await trace(k,1250,t=>{this.set(k,108*t,0,1);return[102+108*t,86]},eS);await k.w(160);this.set(k,108,0);cap(k,'놓은 자리에 들어갑니다');await away(k);await k.w(1300)},
+ me(k,e,g){if(e==='down'){const [x,y]=k.p;k.h=g.x>50+x&&g.x<130+x&&g.y>33+y&&g.y<113+y;k.o=[x,y];if(k.h)this.set(k,x,y,1);else cap(k,'사진을 잡아 보세요')}
+  else if(!k.h)return;else if(e==='move')this.set(k,k.o[0]+g.dx,k.o[1]+g.dy,1);else{const was=k.o[0]>60;this.drop(k).then(ok=>cap(k,ok===was?'건너편 빈 자리까지 끌어 보세요':'잡아서 옮기고 놓았습니다. 드래그입니다'))}}});
+
+Q('g12','길게 터치하고 드래그','Touch and hold, then drag','길게 눌러 물건을 집은 다음, 손을 떼지 않고 끌어 옮깁니다.','홈 화면 아이콘 옮기기, 달력 일정 옮기기, 목록 순서 바꾸기',{old:'길게 눌러 끌기',aka:'길게 누르기 후 드래그 (안드로이드), Pick up and move (구글 머티리얼 3)',warn2:'그냥 끌면 화면이 스크롤되는 곳에서, 옮기려는 것인지 스크롤하려는 것인지 나눌 때 씁니다. 기획서에는 얼마나 눌러야 집히는지와 집혔다는 표시를 함께 적으면 좋습니다.',alt:'위아래 버튼으로 순서 바꾸기, ‘옮기기’ 메뉴로 다른 칸에 보내기',spec:'일정을 길게 터치하고 드래그 → 놓은 시간으로 이동',go:['n12'],refs:[HIG('길게 터치하고 드래그'),AN('ug','길게 누르기 후 드래그'),M3('Pick up and move'),W3('dm','목록의 위아래 버튼, 옮기기 메뉴')],
+ pad:[44,10,200,126],ta:'none',html:FR([1,2].map(i=>b(14+i*60,37,52,52,'oth hid t'+i,'border-radius:12px;transition:transform .22s',pic(i))).join(''))+b(58,47,52,52,'pk c','border-radius:12px;z-index:3;background:var(--g2);color:var(--pn)',ic('heart',26,'transform:translate(-5px,-5px)')),z:[0,0],
+ set(k,x,y,up){k.p=[clamp(x,-14,134),clamp(y,-37,37)];k.up=up;const s=k.$('.pk').style,n=k.n=Math.round(clamp(k.p[0]/60,0,2));s.transform=`translate(${k.p[0]}px,${k.p[1]}px) scale(${up?1.14:1})`;s.boxShadow=up?'0 6px 0 var(--shade)':'none';[1,2].forEach(i=>k.$('.t'+i).style.transform=`translateX(${n>=i?-60:0}px)`)},
+ drop(k){const [x,y]=k.p,to=k.n*60;return k.raf(200,t=>this.set(k,lerp(x,to,t),lerp(y,0,t)),eOut)},
+ async run(k){await k.w(300);await come(k,[[96,86]]);cap(k,'먼저 길게 터치해 집고');await hold(k);k.hv.remove();this.set(k,0,0,1);await k.w(260);cap(k,'손을 떼지 않은 채 끕니다');await trace(k,1150,t=>{this.set(k,120*t,0,1);return[96+120*t,86]},eS);await k.w(160);await Promise.all([this.drop(k),away(k)]);cap(k,'놓은 자리에 들어갑니다');await k.w(1300)},
+ me(k,e,g){if(e==='down'){const [x,y]=k.p;k.o=[x,y];k.go=null;if(g.x>50+x&&g.x<118+x&&g.y>39+y&&g.y<107+y){const n=k.go={};hold(k);k.w(500).then(()=>{if(k.go!==n)return;k.go=null;k.hv?.remove();this.set(k,x,y,1);cap(k,'집었습니다. 그대로 끌어 보세요')})}else cap(k,'하트를 길게 터치해 보세요')}
+  else if(e==='move'){if(k.go&&g.far>12){k.go=null;k.hv?.remove();cap(k,'집히기 전에 움직였습니다. 먼저 길게 터치해 보세요')}else if(k.up)this.set(k,k.o[0]+g.dx,k.o[1]+g.dy,1)}
+  else{k.hv?.remove();if(k.go){k.go=null;if(e==='up')cap(k,'조금 더 오래 누르면 집힙니다')}else if(k.up){const was=Math.round(k.o[0]/60);this.drop(k).then(()=>cap(k,k.n===was?'옆자리까지 끌어 보세요':'집어서 옮겼습니다. ‘길게 터치하고 드래그’입니다'))}}}});
+
+Q('g6','스와이프','Swipe','한 방향으로 곧게, 빠르게 쓱 밉니다. 화면은 정해진 다음 모습으로 바뀝니다.','목록에서 삭제 버튼 꺼내기, 다음 장으로 넘기기, 화면 닫기',{aka:'쓸어넘기기 (애플)',warn:'스크롤과 같은 말이 아닙니다. 스와이프는 손의 움직임이고, 스크롤은 그 결과로 화면이 흘러가는 것입니다. 애플 설명서도 쓸어넘기기와 스크롤하기를 따로 적었습니다.',alt:'삭제는 편집 화면의 삭제 버튼, 다음 장은 앞뒤 버튼, 화면 닫기는 닫기 버튼',spec:'목록 한 줄을 왼쪽으로 스와이프 → 삭제 버튼 표시',go:[15,18],refs:[HIG('쓸어넘기기'),KO('쓸어넘기기'),M3('Swipe'),UK('sw','스와이프 제스처'),AX,W3('pg','앞뒤 버튼')],
+ ta:'pan-y',html:FR([0,1,2].map(i=>`<div class="hid" style="position:relative;height:42px">${i===1?`<div class="ab er c" style="right:0;top:0;width:76px;height:42px">${ic('bin',20)}</div>`:''}<div class="${i===1?'rw':''}" style="position:absolute;inset:0;background:var(--pn);border-bottom:1.5px solid var(--g1)">${b(12,10,22,22,'g1 ro')}${ln(46,11,[96,120,84][i],7,'g2')}${ln(46,24,[128,104,120][i],7)}</div></div>`).join('')),z:[0],
+ set(k,x){k.p=clamp(x,-92,0);k.$('.rw').style.transform=`translateX(${k.p}px)`},
+ snap(k,on){const x=k.p;k.on=on;return k.raf(240,t=>this.set(k,lerp(x,on?-76:0,t)),eOut)},
+ async run(k){await k.w(300);await come(k,[[214,88]]);await k.w(60);cap(k,'한 방향으로 쓱 밀면');await trace(k,270,t=>{this.set(k,-92*t);return[214-108*t,88]});fdn(k,0);this.snap(k,1);await away(k,1,-22,10);cap(k,'삭제 버튼이 나타납니다');await k.w(1500)},
+ me(k,e,g){if(e==='down')k.o=k.p;else if(e==='move')this.set(k,k.o+g.dx);else{const on=e==='up'?(k.on?g.dx<18:g.dx<-26):k.on;const was=k.on;this.snap(k,on);if(e==='up')cap(k,!on&&!was?'왼쪽으로 쓱 밀어 보세요':on===was?'오른쪽으로 밀면 닫힙니다':g.ms>700?'천천히 해도 열리지만, 스와이프는 더 빠릅니다':'한 방향으로 밀었습니다. 스와이프입니다')}}});
+
+Q('g13','뒤로 동작 (가장자리 스와이프)','Back gesture','화면의 왼쪽이나 오른쪽 끝에서 시작해 안쪽으로 밉니다.','이전 화면으로 돌아가기',{aka:'Predictive back (구글 머티리얼 3)',warn2:'안드로이드는 왼쪽 끝과 오른쪽 끝을 모두 뒤로 가기에 씁니다. 화면 끝에 밀어서 쓰는 버튼을 두면 서로 부딪힐 수 있습니다. 애플 지침은 이 동작을 지름길로 보고 뒤로 버튼도 함께 두라고 합니다.',alt:'화면 위쪽의 뒤로 버튼',spec:'화면 왼쪽 가장자리에서 오른쪽으로 스와이프 → 이전 화면으로 이동',go:[53],refs:[AN('back','뒤로 동작'),HIG('사용자 설정 제스처'),M3('Predictive back')],
+ pad:[44,10,200,126],ta:'pan-y',html:FR(`<div class="und" style="position:absolute;inset:0">${b(14,9,100,22,'b6','font-size:15px','목록')}${[0,1,2].map(i=>b(14,37+i*29,172,23,'g1','border-radius:6px')).join('')}</div><div class="ovr" style="position:absolute;inset:0;background:var(--pn);box-shadow:-2px 0 0 var(--g2)">${b(14,9,100,22,'b6','font-size:15px','상세')}${b(14,37,172,52,'hid','border-radius:6px',pic(2))}${ln(14,98,150,7,'g2')}${ln(14,111,110,7)}</div>`),z:[0],
+ set(k,x){k.p=clamp(x,0,202);k.$('.ovr').style.transform=`translateX(${k.p}px)`;k.$('.und').style.transform=`translateX(${(k.p-202)*.2}px)`},
+ snap(k,on){const x=k.p;k.on=on;return k.raf(240,t=>this.set(k,lerp(x,on?202:0,t)),eOut)},
+ async run(k){await k.w(300);await come(k,[[50,82]]);cap(k,'화면 끝에서 안쪽으로 밀면');await k.w(120);await trace(k,430,t=>{this.set(k,138*t);return[50+138*t,82]});fdn(k,0);this.snap(k,1);await away(k,1,20,8);cap(k,'이전 화면으로 돌아갑니다');await k.w(1500)},
+ me(k,e,g){if(e==='down'){k.h=0;if(k.on){this.snap(k,0);cap(k,'상세 화면을 다시 열었습니다')}else if(g.x>76)cap(k,'왼쪽 끝에서 시작해 보세요');else k.h=1}
+  else if(!k.h)return;else if(e==='move')this.set(k,g.dx);else{const on=e==='up'&&(g.dx>70||g.v>.4&&g.dx>20);this.snap(k,on);if(e==='up')cap(k,on?'끝에서 밀어 뒤로 갔습니다. 뒤로 동작입니다':'조금 더 안쪽까지 밀어 보세요')}}});
+
+Q('g7','플링','Fling','한 방향으로 짧고 빠르게 튕기고 바로 손을 뗍니다. 손을 뗀 뒤에도 화면이 미끄러지다 멈춥니다.','긴 목록 빨리 넘기기, 사진 줄 훑어보기',{aka:'플릭 (Flick)',warn2:'안드로이드 문서의 이름입니다. 애플 제스처 표에는 따로 없고, 빠르게 훑는 것도 쓸어넘기기로 설명합니다.',alt:'앞뒤 버튼으로 한 장씩 넘기기',spec:'사진 줄을 왼쪽으로 플링 → 손을 뗀 뒤에도 넘어가다 서서히 멈춤',go:[62,60],refs:[AN('and','플링'),KO('스크롤하기'),W3('pg','앞뒤 버튼')],
+ ta:'pan-y',html:FR(`<div class="st0" style="position:absolute;left:0;top:18px;display:flex;gap:8px;padding:0 10px">${Array.from({length:16},(_,i)=>`<div class="hid" style="flex:none;width:62px;height:90px;border-radius:8px;position:relative">${pic(i)}<span class="b6" style="position:absolute;left:7px;top:4px;color:var(--ink);font-size:15px">${i+1}</span></div>`).join('')}</div>`),z:[0],
+ set(k,x){k.p=clamp(x,-932,0);k.$('.st0').style.transform=`translateX(${k.p}px)`},
+ slide(k,v){const n=k.sl={},x=k.p,far=v*420;return k.raf(Math.min(2200,700+Math.abs(v)*600),t=>{if(k.sl===n)this.set(k,x+far*t)},eQ)},
+ async run(k){await k.w(300);await come(k,[[214,78]]);await k.w(60);await trace(k,135,t=>{this.set(k,-92*t);return[214-92*t,78]});fdn(k,0);cap(k,'손을 뗐는데도 계속 미끄러집니다');away(k,1,-30,-6);await this.slide(k,-1.25);await k.w(900)},
+ me(k,e,g){if(e==='down'){k.sl=null;k.o=k.p}else if(e==='move')this.set(k,k.o+g.dx);else if(e==='up'){if(Math.abs(g.v)>.35){this.slide(k,clamp(g.v,-2.2,2.2));cap(k,'손을 뗀 뒤에도 미끄러집니다. 플링입니다')}else cap(k,'그대로 멈췄습니다. 더 빠르게 튕겨 보세요')}}});
+
+const TWO={two:1,ta:'pan-y'};
+const diag=(r)=>[[144+r*.83,73-r*.56],[144-r*.83,73+r*.56]];
+const zoomer={html:FR(`<div class="zm" style="position:absolute;inset:0">${pic(0)}</div>`),set(k,s){k.p=clamp(s,1,3);k.$('.zm').style.transform=`scale(${k.p})`},
+ me2(k,e,g){if(e==='down')k.o=k.p;else if(e==='move'){this.set(k,k.o*g.s);cap(k,g.s>1.04?'벌리면 커집니다. 핀치입니다':g.s<.96?'오므리면 작아집니다. 핀치입니다':HINT)}},
+ async two(k,a,c,s0,s1,t1,rest){await k.w(300);await come(k,diag(a));cap(k,t1);let n=0;await k.raf(1100,u=>{const t=eIO(u),p=diag(lerp(a,c,t));p.forEach((q,i)=>fat(k,q[0],q[1],i));this.set(k,lerp(s0,s1,t));while(n*TICK*2<=u*1100){diag(lerp(a,c,eIO(Math.min(1,n*TICK*2/1100)))).forEach(q=>dot(k,...q));n++}});await k.w(150);await away(k,2);await k.w(rest)}};
+Q('g9','핀치','Pinch','두 손가락을 벌려 화면을 키우거나, 오므려 줄입니다. 손가락 사이가 달라진 만큼 바뀝니다.','사진, 지도, 웹 페이지 확대와 축소',{old:'스프레드 spread',aka:'확대/축소, Zoom (애플 제스처 표)',warn2:'벌리는 것과 오므리는 것을 모두 핀치라고 합니다. 기획서에는 확대인지 축소인지 함께 적는 편이 안전합니다.',alt:'+, − 버튼으로 확대, 축소',spec:'사진 위에서 두 손가락으로 핀치 → 벌리면 확대, 오므리면 축소',refs:[HIG('확대/축소'),M3('Pinch'),UK('pin','핀치 제스처'),W3('pg','지도의 +, − 버튼')],...TWO,...zoomer,z:[1],async run(k){await this.two(k,28,78,1,2.3,'벌리면 커지고',250);wipe(k);await this.two(k,78,28,2.3,1,'오므리면 작아집니다',1200)}});
+Q('g10','회전','Rotate','두 손가락을 대고 함께 돌립니다. 손가락이 돈 만큼 화면 속 내용도 돕니다.','지도 방향 돌리기, 사진 기울기 맞추기',{old:'로테이트',alt:'90도씩 돌리는 버튼, 지도는 북쪽으로 되돌리는 버튼. 공식 자료의 예가 아니라 제안입니다.',spec:'지도 위에서 두 손가락으로 회전 → 돌린 각도만큼 지도 회전',refs:[HIG('회전'),AN('mt','회전')],...TWO,
+ html:FR(`<div class="tr0" style="position:absolute;left:-90px;top:-72px;width:380px;height:270px">${MAP}</div>`),z:[0],
+ set(k,a){k.p=a;k.$('.tr0').style.transform=`rotate(${a}deg)`},
+ async run(k){await k.w(300);const at=a=>[a,a+180].map(d=>[144+50*Math.cos(d*Math.PI/180),73+50*Math.sin(d*Math.PI/180)]);await come(k,at(-35));cap(k,'손가락이 돈 만큼 지도도 돕니다');let n=0;await k.raf(1400,u=>{const a=lerp(-35,45,eIO(u));at(a).forEach((q,i)=>fat(k,q[0],q[1],i));this.set(k,a+35);while(n*TICK*2<=u*1400){at(lerp(-35,45,eIO(Math.min(1,n*TICK*2/1400)))).forEach(q=>dot(k,...q));n++}});await k.w(150);await away(k,2);await k.w(1200)},
+ me2(k,e,g){if(e==='down')k.o=k.p;else if(e==='move'){this.set(k,k.o+g.a);cap(k,'두 손가락을 돌렸습니다. 회전입니다')}}});
+
 // 레퍼런스: 2026-12-26에 하나씩 열어 그 효과가 실제로 설명돼 있는지 본 곳만 넣었습니다. [이름, 주소, 볼 곳]
 const REF={41:['Magic UI Typing Animation','https://magicui.design/docs/components/typing-animation'],
 42:['GSAP Staggers','https://gsap.com/resources/getting-started/Staggers/'],
@@ -701,7 +836,7 @@ n15:['Motion Path drawing','https://motion.dev/examples/react-path-drawing'],
 34:['transitions.dev Organic shimmer','https://transitions.dev/transitions/organic-shimmer/']};
 DEMOS.forEach(d=>{d.nu=typeof d.n[0]==='string';d.ref=d.hl?[`hairline의 ${d.en}`,'https://github.com/lucasmarkes/hairline']:REF[d.n[0]]});
 // 모바일·웹 태그. m 모바일, w 웹, 뒤의 ?는 추정
-const TAG={6:'m',15:'m',60:'m',53:'m',21:'w',27:'w',28:'w',38:'w',73:'w',54:'mw?',43:'w?',45:'w?',46:'w?',47:'w?',51:'w?',52:'w?',61:'w?',63:'w?',64:'w?',66:'w?',67:'w?',68:'w?',69:'w?',72:'w?',75:'w?',n5:'w?',n6:'w?',n7:'w?',n8:'w?',n11:'w'};
+const TAG={g1:'m',g2:'m',g3:'m',g4:'m',g6:'m',g7:'m',g9:'m',g10:'m',g12:'m',g13:'m',6:'m',15:'m',60:'m',53:'m',21:'w',27:'w',28:'w',38:'w',73:'w',54:'mw?',43:'w?',45:'w?',46:'w?',47:'w?',51:'w?',52:'w?',61:'w?',63:'w?',64:'w?',66:'w?',67:'w?',68:'w?',69:'w?',72:'w?',75:'w?',n5:'w?',n6:'w?',n7:'w?',n8:'w?',n11:'w'};
 DEMOS.forEach(d=>{const t=TAG[d.n[0]]||'mw';d.m=t.includes('m');d.w=t.includes('w');d.gu=t.includes('?')});
 const SAY={"41": "타이프라이터", "20": "카운트 업", "50": "하이라이터", "7": "인피니트 스크롤", "6": "풀 투 리프레시", "63": "스태킹 카즈", "64": "스크롤 텍스트 필", "65": "리딩 프로그레스 바", "66": "백그라운드 컬러 체인지 온 스크롤", "67": "스크롤 스크러빙", "68": "이미지 스케일 온 스크롤", "61": "줌아웃 히어로", "10": "익스팬딩 서치", "11": "셰이크", "30": "인풋 클리어 위드 디졸브", "12": "라이크 버튼", "13": "센드 버튼", "26": "아이콘 스왑", "38": "런 모어 호버", "8": "탭 언더라인 슬라이드", "23": "슬라이딩 필 탭스", "25": "구이 플러스 메뉴", "35": "드롭다운 메뉴 모프", "15": "스와이프 투 딜리트", "17": "카드 플립", "19": "바 차트 그로", "21": "스리디 틸트 카드", "28": "카드 스택 호버", "2": "석세스 체크", "24": "컨페티 버스트", "31": "스켈레톤 투 콘텐트", "5": "프로그레스 바 / 링", "4": "스피너 / 닷 로더", "54": "셰어드 액시스", "59": "셰어드 엘리먼트 트랜지션", "69": "어나운스먼트 바", "71": "온보딩 모달", "72": "퀵 뷰", "74": "왓츠 뉴 모달", "75": "챗 론처", "46": "워드 로테이트",n2:"다이얼로그 스케일 / 페이드",n3:"드로어 슬라이드",n4:"팝오버 오리진 스케일",n5:"스크롤 리빌",n7:"스티키 헤더 슈링크",n8:"호리즌틀 스크롤 섹션",n10:"프레스 스케일",n11:"호버 리프트",n12:"드래그 투 리오더",n13:"리스트 인서트 / 리무브",n14:"타이핑 인디케이터",n15:"라인 드로"};
 // 글자가 주인공인 효과(위아래 두 줄)와 좋아요 버튼(좌우 두 칸)만 일반·강조 두 벌, 나머지는 일반 한 벌을 크게. 숫자는 보여 줄 가운데 자리(x,y)와 배율
@@ -711,9 +846,13 @@ DEMOS.forEach(d=>{const two=d.g==='text'||d.n[0]===64,[x=144,y=90,z=1]=LAY[d.n[0
 // 종류 태그. u UI(부품·조작의 이름), a 애니메이션(움직임의 이름), 둘 다면 까닭을 적음
 const UI=[65,7,6,12,13,14,39,15,16,18,1,70,3,4,5,69,71,72,73,74,75,'n9','n12','n14'];
 const BOTH={52:'옆으로 흐르는 움직임과, 그렇게 만든 띠 배너를 모두 마키라고 부릅니다.',55:'아래에서 올라오는 판과, 그 판이 올라오는 전환을 모두 시트라고 부릅니다.',61:'첫 화면(히어로)이라는 부품과 작아지는 움직임이 한 이름에 있습니다.',63:'카드라는 부품과 쌓이는 움직임이 한 이름에 있습니다.',9:'입력 칸의 이름표라는 부품과 떠오르는 움직임이 한 이름에 있습니다.',10:'검색창이라는 부품과 넓어지는 움직임이 한 이름에 있습니다.',23:'탭이라는 부품과 미끄러지는 움직임이 한 이름에 있습니다.',25:'메뉴라는 부품과 물방울처럼 늘어나는 움직임이 한 이름에 있습니다.',21:'카드라는 부품과 기울어지는 움직임이 한 이름에 있습니다.',n2:'모달이라는 부품과 나타나는 움직임이 한 이름에 있습니다.',n3:'옆에 숨은 판과, 그 판이 밀려 나오는 움직임을 함께 부르는 이름입니다.',n4:'작은 창이라는 부품과, 버튼 자리에서 자라는 움직임을 함께 부르는 이름입니다.',n7:'상단 메뉴라는 부품과 줄어드는 움직임이 한 이름에 있습니다.',n13:'목록이라는 부품과 들어오고 빠지는 움직임이 한 이름에 있습니다.'};
-DEMOS.forEach(d=>{const n=d.n[0];d.both=BOTH[n];d.u=UI.includes(n)||!!d.both;d.a=!UI.includes(n)});
+DEMOS.forEach(d=>{const n=d.n[0];d.both=BOTH[n];d.u=!d.gs&&(UI.includes(n)||!!d.both);d.a=!d.gs&&!UI.includes(n)});
+// 제스처와 반응 카드를 서로 잇습니다
+const at=n=>DEMOS.find(d=>d.n[0]===n),jump=d=>`<a class="jump" href="#c-${d.n[0]}">${d.ko}</a>`;
+DEMOS.forEach(d=>d.go?.forEach(n=>(at(n).by??=[]).push(d)));
 const KIND={r:'v-r',c:'v-c',o:'v-o'}, VAR=['일반','강조'];
 const GROUPS=[
+ ['gest','제스처','손가락이 화면에서 하는 동작입니다. 다른 묶음의 카드는 그 동작에 화면이 답하는 움직임입니다. 견본 위에서 손가락이나 마우스로 직접 해 볼 수 있습니다. 지나간 자리에는 같은 시간마다 점이 남아서, 점 사이가 넓을수록 빠른 동작입니다.'],
  ['text','글자와 숫자','글자 자체가 움직이는 효과입니다.'],
  ['scroll','스크롤','화면을 내리는 동작에 맞춰 움직입니다. 견본 아래 손잡이를 밀면 직접 내려 볼 수 있습니다.'],
  ['input','버튼과 입력','누르거나 입력했을 때 바로 돌아오는 반응입니다.'],
@@ -722,9 +861,12 @@ const GROUPS=[
  ['move','화면 전환과 기본 움직임','다음 화면으로 넘어가는 방식과, 여러 곳에 두루 쓰는 움직임입니다.'],
  ['pop','팝업','지금 화면 위에 새로 뜨는 창과 띠입니다.'],
  ['line','선 그림','가는 선으로 그린 입체 그림이 마우스나 손가락에 반응합니다. 영어 이름은 이 그림을 만든 hairline이 붙인 고유한 이름이라 널리 통하는 용어가 아니고, 한글 이름과 쓰는 곳은 이 견본집에서 붙였습니다.']];
+// 헷갈리는 넷: 같은 견본을 한꺼번에 움직여 견줍니다
+const FOUR=[['g4','보이는 화면 전체','어느 쪽으로든 이어서','그 자리에서 멈춥니다'],['g5','잡은 물건 하나','놓을 자리까지 끌기','그 자리에 놓입니다'],['g6','한 줄이나 한 장','한 방향으로 빠르게','정해진 결과가 나옵니다'],['g7','목록이나 사진 줄','빠르게 끌고 바로 떼기','미끄러지다 멈춥니다']].map(([n,...r])=>[DEMOS.find(d=>d.n[0]===n),...r]);
+const CMP=`<div class="cmp" id="cmp"><div class="cmph"><div><h3>헷갈리는 넷 비교</h3><p>옮길 물건을 잡으면 드래그, 화면 전체를 둘러보면 패닝, 한 방향으로 밀어 결과가 정해지면 스와이프, 튕긴 뒤 저절로 미끄러지면 플링입니다.</p></div><button class="play all" aria-label="네 가지 다시 보기"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l15-8.500z"/></svg></span></button></div><div class="four">${FOUR.map(([d])=>`<figure><div class="stagev nm mini"><div class="s" aria-hidden="true"></div></div><figcaption><a class="jump" href="#c-${d.n[0]}">${d.ko}</a></figcaption></figure>`).join('')}</div><table><thead><tr><th scope="col">이름</th><th scope="col">움직이는 것</th><th scope="col">손가락</th><th scope="col">손을 떼면</th></tr></thead><tbody>${FOUR.map(([d,...r])=>`<tr><th scope="row">${d.ko}</th>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="nt">드래그와 스와이프는 <a href="${GD.hig}">애플 디자인 지침</a>, 패닝과 플링은 <a href="${GD.and}">안드로이드 개발 문서</a>의 설명을 따랐습니다. 경계가 또렷하지 않은 동작이라, 기획서에는 이름과 함께 손을 뗀 뒤의 결과까지 적는 편이 안전합니다.</p></div>`;
 const $=q=>document.querySelector(q), calm=matchMedia('(prefers-reduced-motion: reduce)');
 const say=(a,t)=>t?`<dt>${a}</dt><dd>${t}</dd>`:'';
-$('#list').innerHTML=GROUPS.map(([g,t,p])=>`<section id="${g}"><h2>${t}</h2><p>${p}</p><div class="grid">${DEMOS.map((d,i)=>d.g!==g?'':`<article data-i="${i}">${d.hl?`<div class="stage stagev nm hl"><div class="fig" data-hairline="${d.hl}" aria-label="${d.ko}. ${d.how}"${d.hl==='riffle'?'':' role="img"'}></div></div>`:`<div class="stage stagev ${KIND[d.lay.t]}">${(d.lay.t!=='o'?VAR:['']).map((v,j)=>`<div class="vw0 stagev ${j?'':'nm'}"><div class="s" aria-hidden="true"></div>${v?`<span class="vn">${v}</span>`:''}</div>`).join('')}</div>`}${d.sc?`<label class="rg stagev">내려 보기<input type="range" min="0" max="1000" value="0" aria-label="${d.ko} 스크롤 위치"></label>`:''}<div class="tx"><button class="play" aria-label="${d.ko} 다시 보기"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l15-8.500z"/></svg></span></button><h3>${d.ko}</h3><div class="en"><span lang="en">${d.en}</span>${SAY[d.n[0]]||d.say?`<br>${SAY[d.n[0]]||d.say}`:''}</div><div class="tag"><span class="kd${d.u?'':' an'}">${d.u?'UI':'애니메이션'}</span>${d.both?'<span class="kd an">애니메이션</span>':''}<i></i>${d.m?`<span${d.gu?' class="gu"':''}>모바일${d.gu?' (추정)':''}</span>`:''}${d.w?`<span${d.gu?' class="gu"':''}>웹${d.gu?' (추정)':''}</span>`:''}</div><p>${d.how}</p><dl>${say('쓰는 곳',d.use)}${say('둘 다인 까닭',d.both)}${say('다른 이름',d.aka)}${d.warn?`<dt class="wn">이름 주의</dt><dd>${d.warn}</dd>`:''}${say('참고',d.warn2)}${say('레퍼런스',d.ref&&`<a href="${d.ref[1]}">${d.ref[0]}</a>${d.ref[2]?`, ${d.ref[2]}`:''} (영어)`)}</dl><div class="ft"><span>${d.nu?'':`목록 번호 ${d.n.join(', ')}`}</span><button class="cp">이름 복사</button></div></div></article>`).join('')}</div></section>`).join('');
+$('#list').innerHTML=GROUPS.map(([g,t,p])=>`<section id="${g}"><h2>${t}</h2><p>${p}</p><div class="grid">${DEMOS.map((d,i)=>d.g!==g?'':`<article data-i="${i}" id="c-${d.n[0]}">${d.hl?`<div class="stage stagev nm hl"><div class="fig" data-hairline="${d.hl}" aria-label="${d.ko}. ${d.how}"${d.hl==='riffle'?'':' role="img"'}></div></div>`:`<div class="stage stagev ${KIND[d.lay.t]}">${(d.lay.t!=='o'?VAR:['']).map((v,j)=>`<div class="vw0 stagev ${j?'':'nm'}"><div class="s" aria-hidden="true"></div>${v?`<span class="vn">${v}</span>`:''}</div>`).join('')}${d.gs?`<div class="pad" style="left:${d.pad[0]/2.88}%;top:${d.pad[1]/1.8}%;width:${d.pad[2]/2.88}%;height:${d.pad[3]/1.8}%;touch-action:${d.ta}"></div>`:''}</div>`}${d.sc?`<label class="rg stagev">내려 보기<input type="range" min="0" max="1000" value="0" aria-label="${d.ko} 스크롤 위치"></label>`:''}<div class="tx"><button class="play" aria-label="${d.ko} 다시 보기"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l15-8.500z"/></svg></span></button><h3>${d.ko}</h3><div class="en"><span lang="en">${d.en}</span>${SAY[d.n[0]]||d.say?`<br>${SAY[d.n[0]]||d.say}`:''}</div><div class="tag"><span class="kd${d.u||d.gs?'':' an'}">${d.gs?'제스처':d.u?'UI':'애니메이션'}</span>${d.both?'<span class="kd an">애니메이션</span>':''}<i></i>${d.m?`<span${d.gu?' class="gu"':''}>모바일${d.gu?' (추정)':''}</span>`:''}${d.w?`<span${d.gu?' class="gu"':''}>웹${d.gu?' (추정)':''}</span>`:''}</div><p>${d.how}</p>${d.spec?`<div class="sp"><span>기획서 문장</span><p>${d.spec}</p><button class="cs">문장 복사</button></div>`:''}<dl>${say('쓰는 곳',d.use)}${say('대신 쓸 방법',d.alt)}${say('이어지는 반응',d.go?.map(n=>jump(at(n))).join(', '))}${say('손동작',d.by?.map(jump).join(', '))}${say('둘 다인 까닭',d.both)}${say('다른 이름',d.aka)}${d.warn?`<dt class="wn">이름 주의</dt><dd>${d.warn}</dd>`:''}${say('참고',d.warn2)}${say('레퍼런스',d.refs?.map(r=>`<a href="${r[1]}">${r[0]}</a> ${r[2]}`).join('<br>'))}${say('레퍼런스',d.ref&&`<a href="${d.ref[1]}">${d.ref[0]}</a>${d.ref[2]?`, ${d.ref[2]}`:''} (영어)`)}</dl><div class="ft"><span>${d.nu?'':`목록 번호 ${d.n.join(', ')}`}</span><button class="cp">이름 복사</button></div></div></article>`).join('')}</div>${g==='gest'?CMP:''}</section>`).join('');
 $('#tabs').innerHTML=GROUPS.map(([g,t])=>`<a href="#${g}">${t}</a>`).join('');
 
 // 선 그림 카드: 화면 가까이 왔을 때만 그리고, 자동 재생 때는 보이지 않는 마우스가 정해진 자리를 한 바퀴 돕니다
@@ -771,16 +913,55 @@ const see=new IntersectionObserver(es=>es.forEach(e=>{const c=chips.find(c=>c.st
 const close=new IntersectionObserver(es=>es.forEach(e=>chips.find(c=>c.stage===e.target).near_(e.isIntersecting)),{rootMargin:'300px 0px'});
 chips.forEach(c=>{fit.observe(c.stage);see.observe(c.stage);if(c.d.hl)close.observe(c.stage)});
 
+const cmp={el:$('#cmp'),d:{},plays:0,k:null,live:null,seen:false,v:FOUR.map(([d],i)=>({d,box:$('#cmp').querySelectorAll('.mini')[i]}))};
+cmp.reset=()=>{cmp.k=null;cmp.el.classList.remove('on');cmp.v.forEach(v=>{v.kit?.stop();const s=v.box.firstElementChild;s.innerHTML=v.d.html;v.kit=new Kit(s,v.d);v.d.rest(v.kit)})};
+cmp.play=async()=>{cmp.reset();const run=cmp.k={};cmp.plays++;cmp.el.classList.add('on');await Promise.all(cmp.v.map(v=>v.d.run(v.kit)));if(cmp.k===run)cmp.reset()};cmp.reset();
+new ResizeObserver(()=>cmp.v.forEach(v=>{const z=v.box.clientWidth/216;v.box.firstElementChild.style.transform=`scale(${z}) translate(-36px,-2px)`})).observe(cmp.el);
+new IntersectionObserver(es=>{const e=es[es.length-1];cmp.seen=e.intersectionRatio>.6;if(!e.isIntersecting&&cmp.k)cmp.reset()},{threshold:[0,.61]}).observe($('#cmp .four'));
+$('#cmp .all').onclick=()=>cmp.play();
+
+// 제스처 카드: 사람이 견본 위에서 직접 해 볼 때
+const hands=c=>{const st=c.stage,d=c.d,pad=st.querySelector('.pad');let g=null,two=null;
+  const kit=()=>c.views[0].kit,xy=e=>{const r=st.getBoundingClientRect(),v=c.views[0];return[(e.clientX-r.left-v.tx)/v.sc,(e.clientY-r.top-v.ty)/v.sc]};
+  const take=()=>{clearTimeout(c.tm);if(c.k)c.reset();c.live=true},give=ms=>{clearTimeout(c.tm);c.tm=setTimeout(()=>{if(!g&&!two)c.live=null},ms)};
+  st.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;take();if(d.two)cap(kit(),d.n[0]==='g10'?'아이폰에서 두 손가락으로 해 보세요':'트랙패드나 아이폰에서 두 손가락으로 해 보세요')});
+  st.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&give(1200));
+  pad.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button>0)return;take();if(d.two)return;const k=kit(),[x,y]=xy(e);try{pad.setPointerCapture(e.pointerId)}catch{}
+    g={x,y,x0:x,y0:y,dx:0,dy:0,far:0,v:0,t0:performance.now(),h:[[performance.now(),x]],n:0};wipe(k);fat(k,x,y);fsee(k,1);fdn(k,1);d.me(k,'down',g)});
+  pad.addEventListener('pointermove',e=>{if(!g||!e.isPrimary)return;const k=kit(),[x,y]=xy(e),t=performance.now();Object.assign(g,{x,y,dx:x-g.x0,dy:y-g.y0});g.far=Math.max(g.far,Math.hypot(g.dx,g.dy));g.h.push([t,x]);
+    fat(k,x,y);if(d.ta!=='manipulation'&&t-g.n>=TICK){g.n=t;dot(k,x,y)}d.me(k,'move',g)});
+  const end=type=>e=>{if(!g||!e.isPrimary)return;const k=kit(),t=performance.now(),h=g.h.filter(p=>t-p[0]<90);g.t=t;g.ms=t-g.t0;g.v=h.length>1?(h.at(-1)[1]-h[0][1])/Math.max(16,t-h[0][0]):0;fdn(k,0);fsee(k,0);d.me(k,type,g);g=null;give(type==='up'?3200:500)};
+  pad.addEventListener('pointerup',end('up'));pad.addEventListener('pointercancel',end('cancel'));
+  pad.addEventListener('contextmenu',e=>g&&e.preventDefault());
+  if(!d.two)return;
+  // 두 손가락: 손가락 둘 사이의 거리와 각도를 처음과 견줍니다
+  const look=(a,b)=>({r:Math.hypot(b[0]-a[0],b[1]-a[1])||1,q:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI});
+  const stop=e=>{if(!two||e.touches.length>1)return;const k=kit();two=null;[0,1].forEach(i=>{fdn(k,0,i);fsee(k,0,i)});give(3200)};
+  const touch=e=>{if(e.touches.length<2){if(e.type==='touchstart')cap(kit(),'두 손가락을 함께 대 보세요');return}if(e.cancelable)e.preventDefault();const k=kit(),p=[...e.touches].slice(0,2).map(xy),l=look(...p);
+    if(!two){take();two={...l,a:0,q0:l.q};wipe(kit());d.me2(kit(),'down')}
+    let s=l.q-two.q0;s-=360*Math.round(s/360);two.a+=s;two.q0=l.q;const kk=kit();p.forEach((q,i)=>{fat(kk,q[0],q[1],i);fsee(kk,1,i);fdn(kk,1,i)});d.me2(kk,'move',{s:l.r/two.r,a:two.a})};
+  for(const t of['touchstart','touchmove'])pad.addEventListener(t,touch,{passive:false});for(const t of['touchend','touchcancel'])pad.addEventListener(t,stop);
+  // 맥 트랙패드: 사파리는 벌리기와 돌리기를, 다른 브라우저는 벌리기만 알려 줍니다
+  let base=null;pad.addEventListener('gesturestart',e=>{e.preventDefault();if(two)return;take();base=kit();d.me2(base,'down')});
+  pad.addEventListener('gesturechange',e=>{e.preventDefault();if(!two&&base===kit())d.me2(base,'move',{s:e.scale,a:e.rotation})});pad.addEventListener('gestureend',e=>{e.preventDefault();give(3200)});
+  if(d.n[0]!=='g10')pad.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();take();const k=kit();d.me2(k,'down');d.me2(k,'move',{s:Math.exp(-clamp(e.deltaY,-40,40)/90)});cap(k,e.deltaY<0?'벌리면 커집니다. 핀치입니다':'오므리면 작아집니다. 핀치입니다');give(3200)},{passive:false})};
+chips.filter(c=>c.d.gs).forEach(hands);
+
 // 자동 재생: 보이는 카드가 차례로 하나씩 움직입니다
 const paint=()=>{$('#auto').setAttribute('aria-checked',auto);chips.forEach(c=>c.d.self&&c.near&&(auto?c.draw():c.still()))};paint();
-$('#auto').onclick=()=>{auto=!auto;paint();if(!auto)chips.forEach(c=>c.k&&c.reset())};
-calm.addEventListener('change',()=>{auto=!calm.matches;paint();if(!auto)chips.forEach(c=>c.k&&c.reset())});
-setInterval(()=>{if(!auto||paused||document.hidden)return;const v=chips.filter(c=>c.seen&&!c.el.hidden&&!c.live),busy=v.filter(c=>c.k).length;if(busy>=1)return;const w=v.filter(c=>!c.k);if(w.length){const m=Math.min(...w.map(c=>c.plays));w.find(c=>c.plays===m).play()}},500);
+$('#auto').onclick=()=>{auto=!auto;paint();if(!auto)[...chips,cmp].forEach(c=>c.k&&c.reset())};
+calm.addEventListener('change',()=>{auto=!calm.matches;paint();if(!auto)[...chips,cmp].forEach(c=>c.k&&c.reset())});
+setInterval(()=>{if(!auto||paused||document.hidden)return;const v=[...chips,cmp].filter(c=>c.seen&&!c.el.hidden&&!c.live),busy=v.filter(c=>c.k).length;if(busy>=1)return;const w=v.filter(c=>!c.k);if(w.length){const m=Math.min(...w.map(c=>c.plays));w.find(c=>c.plays===m).play()}},500);
 
-$('#list').addEventListener('click',async e=>{const c=of(e);if(!c)return;
-  if(e.target.closest('.cp')){const t=e.target.closest('.cp'),n=`${c.d.en} (${c.d.ko.replace(/ \(.*\)/,'')})`;try{await navigator.clipboard.writeText(n)}catch{const a=document.createElement('textarea');a.value=n;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){t.textContent='복사하지 못했습니다';setTimeout(()=>t.textContent='이름 복사',1800);return}}t.textContent='복사했습니다';setTimeout(()=>t.textContent='이름 복사',1600);return}
-  if(e.target.closest('.play')||e.target.closest('.stage')&&!c.live){c.live=null;c.play()}});
-chips.filter(c=>!c.d.hl).forEach(c=>{const st=c.stage;
+// 다른 카드로 건너가기. 거르기 때문에 숨어 있으면 거르기를 풉니다
+const leap=h=>{const c=chips.find(c=>c.el.id===h);if(c.el.hidden){$('#q').value='';dev=kind='';document.querySelectorAll('.pf button').forEach(b=>b.setAttribute('aria-pressed',!b.dataset.f));sift()}
+  c.el.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});const t=c.el.querySelector('h3');t.tabIndex=-1;t.focus({preventScroll:true});c.el.classList.add('hit');setTimeout(()=>c.el.classList.remove('hit'),2600);if(auto)c.plays=-1};
+const copy=async(t,s)=>{const was=t.dataset.was??=t.textContent;let ok=true;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}t.textContent=ok?'복사했습니다':'복사하지 못했습니다';setTimeout(()=>t.textContent=was,1700)};
+$('#list').addEventListener('click',async e=>{const j=e.target.closest('.jump');if(j){e.preventDefault();return leap(j.hash.slice(1))}const c=of(e);if(!c)return;
+  if(e.target.closest('.cs'))return copy(e.target.closest('.cs'),c.d.spec);
+  if(e.target.closest('.cp'))return copy(e.target.closest('.cp'),`${c.d.en} (${c.d.ko.replace(/ \(.*\)/,'')})`);
+  if(e.target.closest('.play')||e.target.closest('.stage')&&!c.live&&!c.d.gs){c.live=null;c.play()}});
+chips.filter(c=>!c.d.hl&&!c.d.gs).forEach(c=>{const st=c.stage;
   st.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||calm.matches)return;if(c.d.move){c.reset();c.live=c.views[0]}else if(!c.k)c.play()});
   // 마우스를 따라가는 견본은 마우스가 있는 쪽 벌만 따라옵니다
   st.addEventListener('pointermove',e=>{if(!c.live||!c.d.move||c.k)return;const v=c.views.find(v=>v.box.contains(e.target))||c.live;if(v!==c.live){c.d.leave(c.live.kit);c.live=v}const r=v.box.getBoundingClientRect();c.d.move(v.kit,(e.clientX-r.left-v.tx)/v.sc,(e.clientY-r.top-v.ty)/v.sc)});
@@ -791,19 +972,20 @@ chips.filter(c=>!c.d.hl).forEach(c=>{const st=c.stage;
 
 // 찾기: 이름, 다른 이름, 움직임, 쓰는 곳, 번호
 const norm=t=>t.toLowerCase().replace(/[\s\-·’‘']/g,'');
-const text=chips.map(c=>norm([c.d.ko,c.d.en,SAY[c.d.n[0]]||c.d.say,c.d.aka,c.d.how,c.d.use,c.d.warn,c.d.m?'모바일':'',c.d.w?'웹':'',c.d.u?'UI':'',c.d.a?'애니메이션':'',GROUPS.find(g=>g[0]===c.d.g)[1]].join(' ')));
+const text=chips.map(c=>norm([c.d.ko,c.d.en,SAY[c.d.n[0]]||c.d.say,c.d.aka,c.d.how,c.d.use,c.d.warn,c.d.m?'모바일':'',c.d.w?'웹':'',c.d.u?'UI':'',c.d.a?'애니메이션':'',c.d.gs?'제스처 손동작 '+c.d.spec+(c.d.old||'')+' '+(c.d.alt||''):'',GROUPS.find(g=>g[0]===c.d.g)[1]].join(' ')));
 let dev='',kind='';
 const sift=()=>{const v=$('#q').value.trim(),ws=v.split(/\s+/).map(norm).filter(Boolean),num=/^\d+$/.test(v);let n=0;
   chips.forEach((c,i)=>{const ok=(!dev||c.d[dev])&&(!kind||c.d[kind])&&(num?c.d.n.includes(+v):ws.every(w=>text[i].includes(w)));c.el.hidden=!ok;n+=ok});
   document.querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector('article:not([hidden])'));
+  cmp.el.hidden=!FOUR.some(([d])=>!chips.find(c=>c.d===d).el.hidden);if(cmp.el.hidden)cmp.seen=false;
   $('#none').hidden=n>0;$('#cnt').textContent=v||dev||kind?`${n}개를 보여 드리고 있습니다`:'';now()};
 $('#q').addEventListener('input',sift);
 for(const[id,set]of[['#pf',v=>dev=v],['#kf',v=>kind=v]])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.f);document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));sift()};
 
 // 지난 버전과 견주어 보기
-document.querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>{const n=b.dataset.old;chips.forEach(c=>c.k&&c.reset());paused=true;$('#old iframe')?.remove();$('#old').insertAdjacentHTML('beforeend',`<iframe src="${n}.html" title="${n}"></iframe>`);$('#oldn').textContent=`${n}을 보고 계십니다`.replace(/v([245])을/,'v$1를');$('#old').hidden=false;document.body.style.overflow='hidden';$('#back').focus();$('#back').dataset.from=n});
+document.querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>{const n=b.dataset.old;[...chips,cmp].forEach(c=>c.k&&c.reset());paused=true;$('#old iframe')?.remove();$('#old').insertAdjacentHTML('beforeend',`<iframe src="${n}.html" title="${n}"></iframe>`);$('#oldn').textContent=`${n}을 보고 계십니다`.replace(/v([2459])을/,'v$1를');$('#old').hidden=false;document.body.style.overflow='hidden';$('#back').focus();$('#back').dataset.from=n});
 $('#back').onclick=()=>{$('#old').hidden=true;$('#old iframe').remove();paused=false;document.body.style.overflow='';$(`[data-old=${$('#back').dataset.from}]`).focus()};
-const now=()=>{let id='text';for(const s of document.querySelectorAll('section'))if(!s.hidden&&s.getBoundingClientRect().top<$('.bar').getBoundingClientRect().bottom+40)id=s.id;document.querySelectorAll('#tabs a').forEach(a=>{const on=a.hash==='#'+id;if(on&&!a.classList.contains('now')){const t=$('#tabs');t.scrollTo({left:a.offsetLeft-t.clientWidth/2+a.clientWidth/2,behavior:calm.matches?'auto':'smooth'})}a.classList.toggle('now',on)})};
+const now=()=>{let id='gest';for(const s of document.querySelectorAll('section'))if(!s.hidden&&s.getBoundingClientRect().top<$('.bar').getBoundingClientRect().bottom+40)id=s.id;document.querySelectorAll('#tabs a').forEach(a=>{const on=a.hash==='#'+id;if(on&&!a.classList.contains('now')){const t=$('#tabs');t.scrollTo({left:a.offsetLeft-t.clientWidth/2+a.clientWidth/2,behavior:calm.matches?'auto':'smooth'})}a.classList.toggle('now',on)})};
 addEventListener('scroll',now,{passive:true});now();
 
 }</script>
