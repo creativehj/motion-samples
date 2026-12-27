@@ -52,6 +52,7 @@ h1{font-size:38px;line-height:1.1;font-weight:800}
 #old iframe{flex:1;border:0;width:100%}
 #old .ver{margin:0;padding:6px 16px;border-bottom:1px solid var(--line)}
 .auto{margin-left:auto;flex:none;white-space:nowrap;height:44px;border:0;background:none;padding:0 4px;display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px;border-radius:4px}
+.auto em{font-style:normal}
 .auto i{width:40px;height:24px;border-radius:12px;background:var(--g2);position:relative;transition:background .2s}
 .auto i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--chip);transition:transform .2s}
 .auto[aria-checked=true] i{background:var(--ink)}.auto[aria-checked=true] i::after{transform:translateX(16px)}
@@ -1000,18 +1001,17 @@ for(const[id,set]of[['#pf',v=>dev=v],['#kf',v=>kind=v]])$(id).onclick=e=>{const 
 document.querySelectorAll('.clr').forEach(b=>b.onclick=()=>{wipeAll();first();$('#tabs a').focus({preventScroll:true})});
 
 // 휴대폰에서는 묶음 줄만 따라오고, 찾기를 누르면 검색과 거르기가 내려옵니다
-let up=0,pin='',openY=0;
+let up=0,pin='',pinY=null,openY=0;
 const seat=()=>{up=innerWidth<=600?Math.max(0,$('#tabs').offsetTop-2):0;bar.style.setProperty('--up',-up+'px');document.documentElement.style.scrollPaddingTop=bar.offsetHeight-up+'px'};
 const show=v=>{bar.classList.toggle('open',v);$('#fopen').setAttribute('aria-expanded',v);openY=scrollY};
 $('#fopen').onclick=()=>{const v=!bar.classList.contains('open');show(v);if(v)$('#q').focus({preventScroll:true})};
 bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){show(false);$('#fopen').focus({preventScroll:true})}});
-$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;show(false);pin=a.hash.slice(1);setTimeout(now)});
-for(const t of['wheel','touchmove','keydown'])addEventListener(t,()=>pin='',{passive:true});
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;show(false);pin=a.hash.slice(1);pinY=null;setTimeout(()=>{pinY=scrollY;now()},60)});
 
 // 지난 버전과 견주어 보기
 document.querySelectorAll('[data-old]').forEach(b=>b.onclick=()=>{const n=b.dataset.old;[...chips,cmp].forEach(c=>c.k&&c.reset());paused=true;$('#old iframe')?.remove();$('#old').insertAdjacentHTML('beforeend',`<iframe src="${n}.html" title="${n}"></iframe>`);$('#oldn').textContent=`${n}을 보고 계십니다`.replace(/v([2459])을/,'v$1를');$('#old').hidden=false;document.body.style.overflow='hidden';$('#back').focus();$('#back').dataset.from=n});
 $('#back').onclick=()=>{$('#old').hidden=true;$('#old iframe').remove();paused=false;document.body.style.overflow='';$(`[data-old=${$('#back').dataset.from}]`).focus()};
-const now=()=>{const see=[...document.querySelectorAll('section')].filter(s=>!s.hidden),low=bar.getBoundingClientRect().bottom+40;let id=see[0]?.id;
+const now=()=>{if(pinY!==null&&Math.abs(scrollY-pinY)>4)pin='',pinY=null;const see=[...document.querySelectorAll('section')].filter(s=>!s.hidden),low=bar.getBoundingClientRect().bottom+40;let id=see[0]?.id;
   for(const s of see)if(s.getBoundingClientRect().top<low)id=s.id;
   // 맨 아래까지 내려오면 더 올라갈 자리가 없으므로, 고른 묶음이나 마지막 묶음을 표시합니다
   if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)id=see.at(-1)?.id;if(pin&&see.some(s=>s.id===pin))id=pin;
